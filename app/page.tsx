@@ -43,7 +43,7 @@ export default function Home() {
 );
 
   return (
-    <main className="min-h-screen pt-24 bg-gradient-to-b from-[#0b1026] to-[#6a11cb] text-white">
+    <main className="min-h-screen pt-24 bg-gradient-to-b from-[#0b1026] to-[#480D82] text-white">
       <Navbar />
 
       <Hero />
@@ -65,14 +65,14 @@ export default function Home() {
       <section className="max-w-7xl mx-auto px-6 py-12">
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-8">
           <h3 className="text-3xl font-bold">
-            Rekomendasi untuk Mood:
+            Recommendations for Mood:
             <span className="text-pink-400 ml-2">
               {selectedMood.nama}
             </span>
           </h3>
 
           <p className="text-gray-300">
-            {filteredMovies.length} film ditemukan
+            {filteredMovies.length} movies found
           </p>
         </div>
 

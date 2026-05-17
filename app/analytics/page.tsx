@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Navbar from "@/components/Navbar";
 import { moods } from "@/data/moods";
 import { fetchMovies } from "@/lib/omdb";
+import Image from "next/image";
 import {
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip,
   PieChart, Pie, Cell, ResponsiveContainer,
@@ -93,30 +94,102 @@ export default function AnalyticsPage() {
   const totalMoodClicks = moodStats.reduce((a, b) => a + b.count, 0);
 
   return (
-    <main className="min-h-screen pt-24 bg-gradient-to-b from-[#0b1026] to-[#6a11cb] text-white">
+    <main className="min-h-screen pt-24 bg-gradient-to-b from-[#0b1026] to-[#480D82] text-white">
       <Navbar />
 
       <section className="max-w-7xl mx-auto px-6 py-12">
         {/* Header */}
-        <div className="mb-10">
-          <h2 className="text-4xl font-bold mb-2">📊 Analytics</h2>
-          <p className="text-gray-400">Statistik penggunaan MoodFlix dan distribusi data film</p>
-        </div>
+        
+       
+
+          <div className="mb-10">
+            <h2 className="text-4xl font-bold mb-2 flex items-center gap-3">
+              
+              <Image
+                src="/analysis.png"
+                alt="Analytics"
+                width={40}
+                height={40}
+              />
+
+              Analytics
+            </h2>
+
+            <p className="text-gray-400">
+              MoodFlix usage statistics and movie data distribution
+            </p>
+          </div>
 
         {loading ? (
           <div className="flex flex-col items-center justify-center py-40 gap-4">
             <div className="w-12 h-12 rounded-full border-4 border-pink-500 border-t-transparent animate-spin" />
-            <p className="text-gray-400 text-lg">Memuat data analytics...</p>
+            <p className="text-gray-400 text-lg">Loading analytics data...</p>
           </div>
         ) : (
           <>
+          {/* Top 5 */}
+            {/* Top 5 */}
+            <div className="bg-white/5 border border-white/10 rounded-2xl p-6 backdrop-blur-sm mb-10">
+
+              <div className="flex items-center gap-3 mb-1">
+
+                <Image
+                  src="/trophy-star.png"
+                  alt="Trophy"
+                  width={32}
+                  height={32}
+                />
+
+                <h3 className="text-xl font-semibold">
+                  Top 5 Highest Film Ratings
+                </h3>
+
+              </div>
+
+              <p className="text-gray-400 text-sm mb-6">
+                The best films in all mood categories
+              </p>
+
+              <div className="grid grid-cols-2 sm:grid-cols-5 gap-4">
+                {topMovies.map((movie, i) => (
+                  <div
+                    key={movie.imdbID}
+                    className="flex flex-col items-center text-center gap-2"
+                  >
+                    <div className="relative w-full">
+
+                      <img
+                        src={movie.Poster}
+                        alt={movie.Title}
+                        className="w-full h-40 object-cover rounded-xl"
+                      />
+
+                      <span className="absolute top-2 left-2 bg-yellow-400 text-black text-xs font-bold px-2 py-0.5 rounded-full">
+                        #{i + 1}
+                      </span>
+
+                    </div>
+
+                    <p className="text-sm font-medium line-clamp-2 leading-snug">
+                      {movie.Title}
+                    </p>
+
+                    <p className="text-yellow-400 text-sm font-bold">
+                      ⭐ {movie.imdbRating}
+                    </p>
+
+                  </div>
+                ))}
+              </div>
+
+            </div>
             {/* Stat Cards */}
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
               {[
-                { icon: Film, label: "Total Film", value: totalFilms, color: "text-pink-400" },
+                { icon: Film, label: "Total Movies", value: totalFilms, color: "text-pink-400" },
                 { icon: Star, label: "Avg Rating", value: avgRating, color: "text-yellow-400" },
-                { icon: Smile, label: "Total Mood Dipilih", value: totalMoodClicks, color: "text-purple-400" },
-                { icon: TrendingUp, label: "Total Genre", value: genreStats.length, color: "text-green-400" },
+                { icon: Smile, label: "Total Mood Selected", value: totalMoodClicks, color: "text-purple-400" },
+                { icon: TrendingUp, label: "Total Genres", value: genreStats.length, color: "text-green-400" },
               ].map(({ icon: Icon, label, value, color }) => (
                 <div key={label} className="bg-white/5 border border-white/10 rounded-2xl p-5 backdrop-blur-sm">
                   <Icon className={`mb-3 ${color}`} size={24} />
@@ -130,8 +203,20 @@ export default function AnalyticsPage() {
 
               {/* Mood Popularity */}
               <div className="bg-white/5 border border-white/10 rounded-2xl p-6 backdrop-blur-sm">
-                <h3 className="text-xl font-semibold mb-1">😊 Mood Terpopuler</h3>
-                <p className="text-gray-400 text-sm mb-6">Berdasarkan pilihan kamu</p>
+                <div className="flex items-center gap-3 mb-1">
+                <Image
+                  src="/popular.png"
+                  alt="Popular Mood"
+                  width={28}
+                  height={28}
+                />
+
+                <h3 className="text-xl font-semibold">
+                  Most Popular Mood
+                </h3>
+
+              </div>
+                <p className="text-gray-400 text-sm mb-6">Based on your selections</p>
                 <ResponsiveContainer width="100%" height={220}>
                   <BarChart data={moodStats}>
                     <CartesianGrid strokeDasharray="3 3" stroke="#ffffff10" />
@@ -145,15 +230,28 @@ export default function AnalyticsPage() {
                 </ResponsiveContainer>
                 {totalMoodClicks === 0 && (
                   <p className="text-center text-gray-500 text-sm mt-3">
-                    Belum ada data — pilih mood di halaman utama dulu!
+                    No data available — please select a mood on the main page first!
                   </p>
                 )}
               </div>
 
               {/* Genre Distribution */}
               <div className="bg-white/5 border border-white/10 rounded-2xl p-6 backdrop-blur-sm">
-                <h3 className="text-xl font-semibold mb-1">🎬 Distribusi Genre</h3>
-                <p className="text-gray-400 text-sm mb-6">Top 8 genre dari seluruh film</p>
+              <div className="flex items-center gap-3 mb-1">
+
+              <Image
+                src="/film-reel.png"
+                alt="Genre Distribution"
+                width={28}
+                height={28}
+              />
+
+              <h3 className="text-xl font-semibold">
+                Genre Distribution
+              </h3>
+
+            </div>
+                <p className="text-gray-400 text-sm mb-6">Top 8 genres from all films</p>
                 <ResponsiveContainer width="100%" height={220}>
                   <PieChart>
                     <Pie data={genreStats} dataKey="value" nameKey="name" cx="50%" cy="50%" outerRadius={85} label={({ name, percent }) => `${name} ${(percent * 100).toFixed(0)}%`} labelLine={false}>
@@ -166,8 +264,22 @@ export default function AnalyticsPage() {
 
               {/* Rating Distribution */}
               <div className="bg-white/5 border border-white/10 rounded-2xl p-6 backdrop-blur-sm">
-                <h3 className="text-xl font-semibold mb-1">⭐ Distribusi Rating IMDB</h3>
-                <p className="text-gray-400 text-sm mb-6">Sebaran rating film yang direkomendasikan</p>
+              <div className="flex items-center gap-3 mb-1">
+
+              <Image
+                src="/star.png"
+                alt="IMDB Rating Distribution"
+                width={28}
+                height={28}
+              />
+
+              <h3 className="text-xl font-semibold">
+                IMDB Rating Distribution
+              </h3>
+
+            </div>
+                
+                <p className="text-gray-400 text-sm mb-6">Distribution of recommended film ratings</p>
                 <ResponsiveContainer width="100%" height={220}>
                   <BarChart data={ratingDist}>
                     <CartesianGrid strokeDasharray="3 3" stroke="#ffffff10" />
@@ -183,8 +295,21 @@ export default function AnalyticsPage() {
 
               {/* Film per Mood */}
               <div className="bg-white/5 border border-white/10 rounded-2xl p-6 backdrop-blur-sm">
-                <h3 className="text-xl font-semibold mb-1">🎭 Jumlah Film per Mood</h3>
-                <p className="text-gray-400 text-sm mb-6">Film tersedia di tiap kategori mood</p>
+              <div className="flex items-center gap-3 mb-1">
+
+              <Image
+                src="/emotion.png"
+                alt="film per mood"
+                width={28}
+                height={28}
+              />
+
+              <h3 className="text-xl font-semibold">
+                Number of Films per Mood
+              </h3>
+
+            </div>
+                <p className="text-gray-400 text-sm mb-6">Films available in each mood category</p>
                 <ResponsiveContainer width="100%" height={220}>
                   <BarChart data={moodMovieCount}>
                     <CartesianGrid strokeDasharray="3 3" stroke="#ffffff10" />
@@ -196,25 +321,7 @@ export default function AnalyticsPage() {
                 </ResponsiveContainer>
               </div>
 
-              {/* Top 5 */}
-              <div className="bg-white/5 border border-white/10 rounded-2xl p-6 backdrop-blur-sm lg:col-span-2">
-                <h3 className="text-xl font-semibold mb-1">🏆 Top 5 Film Rating Tertinggi</h3>
-                <p className="text-gray-400 text-sm mb-6">Film terbaik dari seluruh kategori mood</p>
-                <div className="grid grid-cols-2 sm:grid-cols-5 gap-4">
-                  {topMovies.map((movie, i) => (
-                    <div key={movie.imdbID} className="flex flex-col items-center text-center gap-2">
-                      <div className="relative w-full">
-                        <img src={movie.Poster} alt={movie.Title} className="w-full h-40 object-cover rounded-xl" />
-                        <span className="absolute top-2 left-2 bg-yellow-400 text-black text-xs font-bold px-2 py-0.5 rounded-full">
-                          #{i + 1}
-                        </span>
-                      </div>
-                      <p className="text-sm font-medium line-clamp-2 leading-snug">{movie.Title}</p>
-                      <p className="text-yellow-400 text-sm font-bold">⭐ {movie.imdbRating}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
+              
 
             </div>
           </>

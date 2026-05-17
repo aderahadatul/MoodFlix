@@ -1,45 +1,42 @@
-import { Smile, Frown, Angry, Zap, Clock } from "lucide-react";
-
 export const moods = [
-    {
-        nama: "Bahagia",
-        icon: Smile,
-        query: "Comedy",
-        genres: "Comedy, Romance",
-        color: "bg-yellow-500"
-        
-    },
-    {
-        nama: "Sedih",
-        icon: Frown,
-        query: "drama",
-        genres: "Drama, comedy",
-        color: "bg-blue-500"
-        
-    },
-    
-    {
-        nama: "Marah",
-        icon: Angry,
-        query: "action",
-        genres: "Thriller, action",
-        color: "bg-red-500"
-        
-    },
-    {
-        nama: "Stress",
-        icon: Zap,
-        query: "family",
-        genres: "Comedy, family",
-        color: "bg-purple-500"
-        
-    },
-    {
-        nama: "Bosan",
-        icon: Clock,
-        query: "adventure",
-        genres: "adventure, action",
-        color: "bg-green-500"
-        
-    }
-]
+  {
+    nama: "Happy",
+    image: "/happy.png",
+    query: "comedy",
+    genres: "Comedy, Romance",
+    color: "from-yellow-400 to-orange-500",
+  },
+
+  {
+    nama: "Sad",
+    image: "/sad.png",
+    query: "drama",
+    genres: "Drama, Comedy",
+    color: "from-blue-400 to-cyan-500",
+  },
+
+  {
+    nama: "Angry",
+    image: "/angry.jpg",
+    query: "action",
+    genres: "Thriller, Action",
+    color: "from-red-500 to-pink-500",
+  },
+
+  {
+    nama: "Stress",
+    image: "/stress.jpeg",
+    query: "family",
+    genres: "Comedy, Family",
+    color: "from-purple-500 to-indigo-500",
+  },
+
+  {
+    nama: "Bored",
+    image: "/bored.jpg",
+    query: "adventure",
+    genres: "Adventure, Action",
+    color: "from-green-400 to-emerald-500",
+  },
+];
+
